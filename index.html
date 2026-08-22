@@ -59,11 +59,11 @@
 
     <div class="calculator">
         <input type="text" id="display" readonly>
-        <div class="buttons">
+        <<div class="buttons">
             <button class="clear" onclick="temizle()">C</button>
+            <button class="clear" onclick="tekSil()">⌫</button>
             <button class="operator" onclick="ekle('/')">/</button>
             <button class="operator" onclick="ekle('*')">*</button>
-            <button class="operator" onclick="ekle('-')">-</button>
             
             <button onclick="ekle('7')">7</button>
             <button onclick="ekle('8')">8</button>
@@ -91,6 +91,11 @@
 
         function temizle() {
             ekran.value = "";
+        }
+
+        // Tek tek silme fonksiyonu
+        function tekSil() {
+            ekran.value = ekran.value.slice(0, -1);
         }
 
         function hesapla() {
