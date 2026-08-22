@@ -2,28 +2,103 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Geleceğin Yazılım Mühendisi</title>
+    <title>Yiğit'in  Hesap Makinesi</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .calculator {
+            background-color: #1e1e1e;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            width: 280px;
+        }
+        #display {
+            width: 100%;
+            height: 50px;
+            background-color: #2d2d2d;
+            border: none;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 24px;
+            text-align: right;
+            padding-right: 10px;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+        }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        button {
+            padding: 15px;
+            font-size: 18px;
+            border: none;
+            border-radius: 6px;
+            background-color: #333;
+            color: #fff;
+            cursor: pointer;
+        }
+        button:hover { background-color: #444; }
+        .operator { background-color: #ff9500; }
+        .operator:hover { background-color: #e08200; }
+        .clear { background-color: #a5a5a5; color: #000; }
+        .clear:hover { background-color: #8e8e8e; }
+    </style>
 </head>
-<body style="background-color: #1a1a1a; color: white; font-family: Arial, sans-serif; text-align: center; padding-top: 50px;">
+<body>
 
-    <h1>İyi Günler Arkadaşlar Ben Halkın Adamı Yiğit.</h1>
-    <p>Yazılım Mühendisliği yolculuğum bugün resmen başladı.</p>
-    <p>4 yaşından beri klavyedeyim, şimdi kodlarla dünyayı inşa etme vakti!</p>
-
-    <br><br>
-    
-    <a href="https://github.com" target="_blank" style="background-color: #238636; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold;">GitHub Profilime Git</a>
-
-    <br><br><br>
-
-    <!-- JavaScript Etkileşimi -->
-    <button onclick="mesajGoster()" style="background-color: #0969da; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 16px;">Sürprizi Gör</button>
-
-    <p id="gizliMesaj" style="color: #58a6ff; font-weight: bold; margin-top: 20px; font-size: 18px;"></p>
+    <div class="calculator">
+        <input type="text" id="display" readonly>
+        <div class="buttons">
+            <button class="clear" onclick="temizle()">C</button>
+            <button class="operator" onclick="ekle('/')">/</button>
+            <button class="operator" onclick="ekle('*')">*</button>
+            <button class="operator" onclick="ekle('-')">-</button>
+            
+            <button onclick="ekle('7')">7</button>
+            <button onclick="ekle('8')">8</button>
+            <button onclick="ekle('9')">9</button>
+            <button class="operator" onclick="ekle('+')">+</button>
+            
+            <button onclick="ekle('4')">4</button>
+            <button onclick="ekle('5')">5</button>
+            <button onclick="ekle('6')">6</button>
+            <button class="operator" onclick="hesapla()">=</button>
+            
+            <button onclick="ekle('1')">1</button>
+            <button onclick="ekle('2')">2</button>
+            <button onclick="ekle('3')">3</button>
+            <button onclick="ekle('0')">0</button>
+        </div>
+    </div>
 
     <script>
-        function mesajGoster() {
-            document.getElementById("gizliMesaj").innerHTML = "🚀 Stress babacım stressss!";
+        let ekran = document.getElementById("display");
+
+        function ekle(deger) {
+            ekran.value += deger;
+        }
+
+        function temizle() {
+            ekran.value = "";
+        }
+
+        function hesapla() {
+            try {
+                ekran.value = eval(ekran.value);
+            } catch (e) {
+                ekran.value = "Hata!";
+            }
         }
     </script>
 
